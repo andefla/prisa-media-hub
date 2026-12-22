@@ -7,7 +7,7 @@ const stops = [0]
 const scenes = [...document.querySelectorAll('section')].map((el,i,all)=>{
   const start = total, length = Number(el.dataset.length || 1)
   if(i) stops.push(start + length * (length>1 ? .22 : .5))
-  if(length>1) stops.push(start + length * .8)
+  if(length>1) stops.push(start + length * (el.matches('.impact') ? .88 : .8))
   total += length
   const items = [...el.querySelectorAll('.rail span,.list>*,aside>*')]
   items.forEach((item,n)=>{
@@ -43,13 +43,13 @@ function paint(){
     el.style.setProperty('--in',a*b)
     el.style.setProperty('--q',q)
     if(late){
-      const reveal = reduced.matches?q:smooth((p-.54)/.18)
+      const reveal = reduced.matches?q:smooth((p-(el.matches('.impact') ? .70 : .54))/.18)
       late.style.opacity = reveal
       late.style.transform = reduced.matches?'none':`translateY(${(1-reveal)*28}px)`
     }
-    if(el.matches('.flow,.impact,.action')) items.forEach((item,n)=>{
-      const light = smooth((q - n/(items.length-1)+.17)/.17)
-      item.style.opacity = .36+.64*light
+    if(el.matches('.flow,.impact,.action,.gains')) items.forEach((item,n)=>{
+      const light = el.matches('.gains') ? smooth((q - n*.34)/.30) : smooth((q - n/(items.length-1)+.17)/.17)
+      item.style.opacity = el.matches('.gains') ? light : .36+.64*light
       if(!reduced.matches && !el.matches('.flow')) item.style.transform = `translateX(${(1-light)*5}%)`
     })
   }

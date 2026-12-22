@@ -123,3 +123,64 @@ h1 span{letter-spacing:-.035em}
 section:not(.cover):before{filter:saturate(1.18)}
 .beam:after{filter:saturate(1.16) brightness(1.04)}
 .cells i,.planes,.links,.columns>div,.tree b{filter:saturate(1.18)}
+
+/* De la dispersión al enfoque comercial */
+.history p,.origin p,.refrain p{font-size:1.33em;max-width:36em;margin:1em auto 0;text-wrap:balance}
+.fronts{display:flex;justify-content:center;margin-top:4em;gap:1em}
+.fronts b{position:relative;display:grid;place-items:center;width:25%;padding:1em;font-weight:550;line-height:1.15;background:linear-gradient(120deg,var(--dim),#0008);border:1px solid var(--dim);border-radius:.5em;box-shadow:0 0 3em var(--dim)}
+.fronts b:first-child{transform:translate(calc(-24% * var(--q)),calc(-35% * var(--q))) rotate(calc(-6deg * var(--q)))}
+.fronts b:last-child{transform:translate(calc(24% * var(--q)),calc(35% * var(--q))) rotate(calc(6deg * var(--q)))}
+.fronts b:before,.origin:after,.statement:after{content:'';position:absolute;z-index:-1;background:radial-gradient(ellipse closest-side,var(--c),transparent);filter:blur(1vw)}
+.fronts b:before{inset:-30% 0 70%;opacity:.65}
+.origin,.statement,.question{text-align:left}
+.origin p{margin-left:0;text-wrap:pretty}
+.origin:after,.statement:after{width:45%;height:130%;right:-6%;opacity:.65;transform:skewX(calc(25deg - 19deg * var(--p)))}
+.refrain h2{font-size:calc(6.65 * var(--u))}
+.orange.refrain h2{font-size:calc(9 * var(--u))}
+.refrain:after{background:radial-gradient(ellipse 55% 12% at 50% 48%,var(--c),transparent);opacity:calc(var(--in) * (1 - .72 * var(--q)))}
+.gains article{transform:translateY(calc(15% * (1 - var(--q))))}
+.gains .list{text-align:left;margin-left:9%}
+.gains .list>div{font-size:1.24em;font-weight:750}
+.gains .list p,.impact .list p{font-size:.84em;margin:.18em 0 0;max-width:none;text-wrap:pretty;letter-spacing:-.02em}
+.question p{margin:0;font-size:2.85em;line-height:1.12;text-wrap:balance}
+.question b{font-weight:750;text-shadow:0 0 1em var(--dim)}
+.network p{font-size:1.68em;text-wrap:balance;font-weight:500}
+.network b{font-weight:900;text-decoration:underline var(--c) .1em;text-underline-offset:.15em}
+.model small{margin-bottom:1em}
+.model p{margin:.28em 0 .72em}
+.model .late{max-width:39em;margin:auto;text-wrap:balance;line-height:1.3}
+.model h4{font-size:1.55em;line-height:1.06;font-weight:850;margin-bottom:.45em}
+.balance .columns{margin:0;text-align:left}
+.balance .columns>div{font-size:1.03em;padding:1.6em 1.2em;line-height:1.9}
+.balance h3{font-size:1.92em;margin-bottom:1em}
+.statement h3{font-size:calc(5.7 * var(--u));text-wrap:balance}
+.statement h3+h3{margin-top:.65em}
+.memory em{font-weight:500}
+.impact .list{display:grid;grid-template-columns:1fr 1fr;gap:1.45em 4%;margin:1.8em 0}
+.impact .list>div{border:0;padding:0 0 0 .85em;border-left:2px solid var(--c);font-size:1.04em;font-weight:750;line-height:1.17;text-wrap:balance}
+.impact .list>div:nth-child(even){position:relative;top:.55em}
+.impact .list p{font-size:.96em}
+.impact .late{font-size:1.24em;font-weight:800}
+@media(max-aspect-ratio:1/1){
+.fronts{flex-direction:column;align-items:center;margin-top:2.5em}
+.fronts b{width:64%;padding:.78em}
+.fronts b:first-child{transform:translateX(calc(-24% * var(--q))) rotate(calc(-4deg * var(--q)))}
+.fronts b:last-child{transform:translateX(calc(24% * var(--q))) rotate(calc(4deg * var(--q)))}
+.history p,.origin p,.refrain p{font-size:1.16em}
+.refrain h2,.orange.refrain h2{font-size:10vw;text-wrap:balance}
+.gains .list{margin-left:0}
+.gains .list>div{font-size:1.11em}
+.question p{font-size:1.9em}
+.network p{font-size:1.22em}
+.balance .columns{gap:3svh}
+.balance .columns>div{line-height:1.48;padding:1em;font-size:.98em}
+.balance h3{font-size:1.55em;margin-bottom:.55em}
+.statement h3{font-size:8.4vw}
+.green.split article{font-size:.93em}
+.green.split h3{font-size:min(8vw,4.4svh)}
+.impact .list{grid-template-columns:1fr;gap:1.3svh;margin:2.6svh 0}
+.impact .list>div{font-size:1em}
+.impact .list>div:nth-child(even){top:0}
+.impact .late{font-size:1.06em}
+.end h1 span{font-size:.395em}
+}
