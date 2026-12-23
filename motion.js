@@ -6,8 +6,9 @@ let total = 0
 const stops = [0]
 const scenes = [...document.querySelectorAll('section')].map((el,i,all)=>{
   const start = total, length = Number(el.dataset.length || 1)
-  if(i) stops.push(start + length * (length>1 ? .22 : .5))
-  if(length>1) stops.push(start + length * (el.matches('.impact') ? .88 : .8))
+  if(el.matches(".network")) stops.push(start+.44, start+1.6, start+2.62)
+  else if(i) stops.push(start + length * (length>1 ? .22 : .5))
+  if(length>1 && !el.matches(".network")) stops.push(start + length * (el.matches('.impact') ? .88 : .8))
   total += length
   const items = [...el.querySelectorAll('.rail span,.list>*,aside>*')]
   items.forEach((item,n)=>{
@@ -34,7 +35,16 @@ function paint(){
     el.style.visibility = visible?'visible':'hidden'
     el.inert = a*b<.5
     if(!visible) continue
-    const q = reduced.matches?Number(p>.44):smooth((p-.22)/.52)
+    // La red conserva sus dos primeras unidades y se unifica en la tercera.
+    const network = el.matches('.network')
+    const progress = network ? d/2 : p
+    const q = reduced.matches?Number(progress>.44):smooth((progress-.22)/.52)
+    if(network){
+      const merge = reduced.matches ? Number(d>=2.14) : smooth((d-1.84)/.62)
+      el.style.setProperty('--merge',merge)
+      el.style.setProperty('--label',smooth((merge-.48)/.52))
+      el.style.setProperty('--handoff',reduced.matches ? 0 : smooth((d-2.76)/.32))
+    }
     el.style.opacity = a*b
     const copy = el.querySelector("article,h1,h2")
     copy.style.opacity = smooth((a*b-.4)/.55)
@@ -43,8 +53,8 @@ function paint(){
     el.style.setProperty('--in',a*b)
     el.style.setProperty('--q',q)
     if(late){
-      const reveal = reduced.matches?q:smooth((p-(el.matches('.impact') ? .70 : .54))/.18)
-      late.style.opacity = reveal
+      const reveal = reduced.matches?q:smooth((progress-(el.matches('.impact') ? .70 : .54))/.18)
+      late.style.opacity = network ? reveal * (reduced.matches ? Number(d<2.14) : 1-smooth((progress-.92)/.14)) : reveal
       late.style.transform = reduced.matches?'none':`translateY(${(1-reveal)*28}px)`
     }
     if(el.matches('.flow,.impact,.action,.gains')) items.forEach((item,n)=>{
