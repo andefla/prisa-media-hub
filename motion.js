@@ -18,13 +18,23 @@ const scenes = [...document.querySelectorAll('section')].map((el,i,all)=>{
   return {el,start,length,items,late:el.querySelector('.late'),first:i===0,last:i===all.length-1}
 })
 total -= .5
-let unit, frame
+const track = document.querySelector('#track')
+const thumb = document.querySelector('#thumb')
+const toggle = document.querySelector('#screen-toggle')
+let unit, frame, travel, extent, position = 0
 function resize(){
+  const restore = unit !== undefined
   unit = innerHeight * .85
   document.body.style.height = innerHeight + total*unit + 'px'
+  extent = document.documentElement.scrollHeight - innerHeight
+  travel = track.clientHeight - thumb.getBoundingClientRect().height
+  if(restore) scrollTo(0, position * extent)
   paint()
 }
 function paint(){
+  position = clamp(scrollY / extent)
+  thumb.style.transform = 'translateY(' + position * travel + 'px)'
+  track.setAttribute('aria-valuenow', Math.round(position * 100))
   const t = scrollY / unit
   for(const {el,start,length,first,last,items,late} of scenes){
     const d = t-start, p = clamp(d/length)
@@ -67,10 +77,14 @@ function paint(){
 function go(value){
   scrollTo({top:value*unit,behavior:reduced.matches?'instant':'smooth'})
 }
-addEventListener('scroll',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(paint)},{passive:true})
+addEventListener('scroll',()=>{showTrack();cancelAnimationFrame(frame);frame=requestAnimationFrame(paint)},{passive:true})
 addEventListener('resize',resize)
 reduced.addEventListener('change',paint)
 addEventListener('keydown',e=>{
+  if(e.key==='Escape' && document.fullscreenElement){
+    document.exitFullscreen().catch(syncScreen)
+    return
+  }
   if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('button')&&e.key===' ')return
   const t=scrollY/unit
   const next=stops.find(v=>v>t+.04)??total
@@ -80,4 +94,48 @@ addEventListener('keydown',e=>{
 })
 document.querySelector('.cover button').onclick=()=>go(stops[1])
 document.querySelector('.end button').onclick=()=>scrollTo(0,0)
+
+let idleTimer, grabOffset
+function showTrack(){
+  track.classList.add('active')
+  clearTimeout(idleTimer)
+  idleTimer = setTimeout(()=>track.classList.remove('active'),1400)
+}
+function seek(event){
+  if(track.hasPointerCapture(event.pointerId)){
+    scrollTo(0,clamp((event.clientY-grabOffset)/travel)*extent)
+    paint()
+  }
+}
+track.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary || event.button!==0) return
+  event.preventDefault()
+  const rect = thumb.getBoundingClientRect()
+  grabOffset = event.clientY>=rect.top && event.clientY<=rect.bottom
+    ? event.clientY-rect.top : rect.height/2
+  track.setPointerCapture(event.pointerId)
+  track.classList.add('dragging')
+  seek(event)
+})
+track.addEventListener('pointermove',seek)
+track.addEventListener('lostpointercapture',()=>track.classList.remove('dragging'))
+
+function syncScreen(){
+  const label = document.fullscreenElement ? 'Salir de pantalla completa' : 'Entrar en pantalla completa'
+  toggle.title = label
+  toggle.setAttribute('aria-label',label)
+  resize()
+}
+toggle.hidden = !document.fullscreenEnabled
+toggle.addEventListener('click',async event=>{
+  if(event.detail) toggle.blur()
+  try{
+    if(document.fullscreenElement) await document.exitFullscreen()
+    else await document.documentElement.requestFullscreen()
+  }catch{
+    toggle.title = 'El navegador no permite cambiar a pantalla completa'
+  }
+})
+document.addEventListener('fullscreenchange',syncScreen)
 resize()
+showTrack()

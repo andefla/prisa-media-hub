@@ -204,3 +204,19 @@ section:not(.cover):before{filter:saturate(1.18)}
  .team span{font-size:4.7vw}
  .network-copy p{font-size:min(4.65vw,2.8svh)}
 }
+
+/* Controles fijos fuera del escenario sticky */
+html::-webkit-scrollbar{display:none}
+html{overflow-anchor:none}
+#track{position:fixed;inset:0 0 0 auto;width:16px;touch-action:none;user-select:none;cursor:pointer}
+#track:before,#thumb{position:absolute;right:3px;width:4px;border-radius:6px;background:white}
+#track:before{content:'';inset-block:0;opacity:.025}
+#thumb{height:clamp(36px,4%,80px);opacity:.24;transition:opacity .35s,width .16s;cursor:grab}
+#track.active #thumb{opacity:.55}
+#track:is(:hover,:focus-visible,.dragging) #thumb{opacity:.82;width:6px}
+#track.dragging,#track.dragging #thumb{cursor:grabbing}
+#screen-toggle{position:fixed;inset:max(6px,env(safe-area-inset-top)) max(17px,env(safe-area-inset-right)) auto auto;opacity:.5;transition:opacity .2s;line-height:0;padding:0}
+#screen-toggle:is(:hover,:focus-visible){transform:none;opacity:1}
+#screen-toggle path:last-child,:fullscreen #screen-toggle path:first-child{display:none}
+:fullscreen #screen-toggle path:last-child{display:inline}
+@media(prefers-reduced-motion:reduce){#thumb,#screen-toggle{transition:none}}
